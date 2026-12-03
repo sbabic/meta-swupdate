@@ -167,6 +167,9 @@ python () {
     if 'CONFIG_SYSTEMD=y\n' in features:
         depends += ' systemd'
 
+    if 'CONFIG_SELINUX=y\n' in features:
+        depends += ' libselinux'
+
     if 'CONFIG_ARCHIVE=y\n' in features:
         depends += ' libarchive'
 
