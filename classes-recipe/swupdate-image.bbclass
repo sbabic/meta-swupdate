@@ -43,6 +43,7 @@ python do_swupdate_copy_swdescription() {
     workdir = d.getVar('S')
     filespath = d.getVar('FILESPATH')
     sw_desc_path = bb.utils.which(filespath, "sw-description")
+    bb.utils.mkdirhier(workdir)
     shutil.copyfile(sw_desc_path, os.path.join(workdir, "sw-description"))
 }
 
