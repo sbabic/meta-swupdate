@@ -368,15 +368,6 @@ def swupdate_create_swu(d, swudeploydir, swdesc, artifacts, list_for_swu):
             os.symlink(updateimage, os.path.join(swudeploydir, updateimage_link))
 
 python do_swuimage () {
-    import shutil
-
-    # scarthgap: SRC_URI is unpacked into WORKDIR, the sw-description
-    # template is read from S (${WORKDIR}/${PN})
-    s = d.getVar('S')
-    bb.utils.mkdirhier(s)
-    shutil.copyfile(os.path.join(d.getVar('WORKDIR'), "sw-description"),
-                    os.path.join(s, "sw-description"))
-
     list_for_swu = []
     artifacts = d.getVar('SWUPDATE_ARTIFACTS_DIR')
     imgdeploydir = d.getVar('SWUDEPLOYDIR')
