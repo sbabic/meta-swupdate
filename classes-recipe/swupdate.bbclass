@@ -38,16 +38,16 @@ inherit image-artifact-names
 
 IMAGE_DEPENDS ?= ""
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
-do_install[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
+do_install[noexec] = True
 deltask do_populate_sysroot
-do_package[noexec] = "1"
+do_package[noexec] = True
 deltask do_package_qa
-do_packagedata[noexec] = "1"
-do_package_write_ipk[noexec] = "1"
-do_package_write_deb[noexec] = "1"
-do_package_write_rpm[noexec] = "1"
+do_packagedata[noexec] = True
+do_package_write_ipk[noexec] = True
+do_package_write_deb[noexec] = True
+do_package_write_rpm[noexec] = True
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
