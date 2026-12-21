@@ -5,7 +5,7 @@ HOMEPAGE = "https://github.com/sbabic/swugenerator"
 LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=1ebbd3e34237af26da5dc08a4e440464"
 
-SRC_URI[sha256sum] = "ce83be33dc5d3a01db8a10ac31c432166ea3c878e071241b13c6e9ab2aa5653d"
+SRC_URI[sha256sum] = "f923430ca773662a9073f3f8447b44771a41c3453d798365c123beeed8f19d37"
 
 inherit pypi python_setuptools_build_meta
 
