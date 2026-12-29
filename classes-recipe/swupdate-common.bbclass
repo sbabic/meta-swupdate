@@ -367,6 +367,16 @@ def swupdate_create_swu(d, swudeploydir, swdesc, artifacts, list_for_swu):
         if updateimage_link != updateimage:
             os.symlink(updateimage, os.path.join(swudeploydir, updateimage_link))
 
+python do_swupdate_copy_swdescription() {
+    import shutil
+
+    workdir = d.getVar('S')
+    filespath = d.getVar('FILESPATH')
+    sw_desc_path = bb.utils.which(filespath, "sw-description")
+    bb.utils.mkdirhier(workdir)
+    shutil.copyfile(sw_desc_path, os.path.join(workdir, "sw-description"))
+}
+
 python do_swuimage () {
     list_for_swu = []
     artifacts = d.getVar('SWUPDATE_ARTIFACTS_DIR')

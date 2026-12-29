@@ -38,17 +38,6 @@ python () {
        d.setVarFlag("SWUPDATE_IMAGES_FSTYPES", image, suffix + t)
 }
 
-python do_swupdate_copy_swdescription() {
-
-    import shutil
-
-    workdir = d.getVar('S')
-    filespath = d.getVar('FILESPATH')
-    sw_desc_path = bb.utils.which(filespath, "sw-description")
-    bb.utils.mkdirhier(workdir)
-    shutil.copyfile(sw_desc_path, os.path.join(workdir, "sw-description"))
-}
-
 addtask swupdate_copy_swdescription before do_image_complete after do_image
 addtask swuimage after do_swupdate_copy_swdescription do_image_complete before do_build
 

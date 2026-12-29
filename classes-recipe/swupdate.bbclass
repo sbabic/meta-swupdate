@@ -56,4 +56,5 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 INHIBIT_DEFAULT_DEPS = "1"
 EXCLUDE_FROM_WORLD = "1"
 
-addtask do_swuimage after do_unpack do_prepare_recipe_sysroot before do_build
+addtask swupdate_copy_swdescription after do_unpack before do_swuimage
+addtask do_swuimage after do_unpack do_swupdate_copy_swdescription do_prepare_recipe_sysroot before do_build
