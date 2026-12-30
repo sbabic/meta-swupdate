@@ -2,5 +2,5 @@ require swupdate.inc
 
 DEFAULT_PREFERENCE = "-1"
 
-SRCREV ?= "e9a3d54e67c51329435c936507489f41355c8ee1"
+SRCREV ?= "856e5aab1a2d50db6fe7983f55b80b513f88d32f"
 PV = "2026.12.2+git${SRCPV}"
