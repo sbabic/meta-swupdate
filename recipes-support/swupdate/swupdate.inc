@@ -192,6 +192,9 @@ python () {
     if 'CONFIG_SWUFORWARDER_HANDLER=y\n' in features:
         depends += ' curl libwebsockets uriparser'
 
+    if 'CONFIG_LWS=y\n' in features or 'CONFIG_SURICATTA_BITSTORT=y\n' in features:
+        depends += ' libwebsockets'
+
     if 'CONFIG_RDIFFHANDLER=y\n' in features:
         depends += ' librsync'
 
